@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PioNext Mini | 3D Printing for Future Creators</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- SEO Meta Tags -->
+<meta name="description" content="PioNext Mini: The compact 3D printer designed for kids and classrooms. Safe, fast, and perfect for STEM learning. Start creating today.">
+<link rel="canonical" href="https://pionext3d.netlify.app/" />
+
+<!-- Optimized Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=Montserrat:wght@600;700;800;900&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet"/>
+<link rel="icon" sizes="32x32" href="assets/pionext-favicon-150x150.png">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#6a3b00",
+                    "surface": "#fcf8fb",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#7201a2",
+                    "on-secondary-fixed": "#2d1600",
+                    "tertiary": "#8a2bb9",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "outline": "#717786",
+                    "on-surface-variant": "#414755",
+                    "on-tertiary-fixed": "#310048",
+                    "tertiary-fixed-dim": "#e8b3ff",
+                    "surface-container-low": "#f6f3f5",
+                    "on-background": "#1b1b1d",
+                    "surface-bright": "#fcf8fb",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f3f0f2",
+                    "on-surface": "#1b1b1d",
+                    "secondary-fixed": "#ffdcbf",
+                    "surface-variant": "#e4e2e4",
+                    "secondary": "#8c5000",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#f0edef",
+                    "primary-container": "#0070eb",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e4e2e4",
+                    "surface-tint": "#005bc1",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#f6d9ff",
+                    "on-primary-container": "#fefcff",
+                    "surface-container-high": "#eae7ea",
+                    "background": "#fcf8fb",
+                    "tertiary-container": "#a649d5",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-fixed-dim": "#ffb874",
+                    "on-primary-fixed-variant": "#004493",
+                    "secondary-container": "#fe9400",
+                    "inverse-primary": "#adc6ff",
+                    "on-secondary-container": "#633700",
+                    "inverse-surface": "#303032",
+                    "outline-variant": "#c1c6d7",
+                    "on-primary-fixed": "#001a41",
+                    "on-tertiary-container": "#fffbff",
+                    "on-error": "#ffffff",
+                    "primary": "#0058bc",
+                    "surface-dim": "#dcd9dc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+			
+"spacing": {
+    "stack-md": "16px",
+    "stack-lg": "24px",
+    "section-padding": "120px",
+    "section-gap": "120px",
+    "gutter": "32px",
+    "margin-desktop": "80px",
+    "margin-mobile": "24px",
+    "stack-sm": "8px"
+},
+            "fontFamily": {
+                    "headline-sm": ["Montserrat"],
+                    "display-lg-mobile": ["Montserrat"],
+                    "label-bold": ["Inter"],
+                    "headline-lg": ["Montserrat"],
+                    "display-lg": ["Montserrat"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                    "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .soft-shadow {
+            box-shadow: 0 40px 40px -20px rgba(0, 0, 0, 0.06);
+        }
+        .primary-glow {
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 88, 188, 0.2);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#mobileMenu {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  will-change: transform;
+}
+
+.cta-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transition: 0.6s;
+}
+
+.cta-glow:hover::after {
+  left: 120%;
+}
+@media (max-width: 768px) {
+  .nav-active {
+    background: rgba(0, 88, 188, 0.12);
+    color: #0058bc;
+  }
+}
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 glass-nav bg-surface/80 border-b border-outline-variant/20 shadow-sm h-20">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop flex items-center justify-between flex-row-reverse md:flex-row h-full">
+
+  <!-- Brand (right on mobile, normal on desktop) -->
+<div class="flex items-center gap-2 font-headline-sm text-headline-sm font-extrabold text-primary">
+  <img
+    src="assets/pionext-favicon-150x150.png"
+    alt="PioNext Icon"
+    class="w-6 h-6 object-contain"
+  />
+  <span>PioNext Mini</span>
+</div>
+
+  <!-- Desktop nav -->
+  <nav class="hidden md:flex items-center gap-8">
+    <a href="#features" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">Features</a>
+    <a href="#how-it-works" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">How it Works</a>
+    <a href="#benefits" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">Benefits</a>
+    <a href="#showcase" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">Showcase</a>
+    <a href="#compare" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">Compare</a>
+    <a href="#testimonials" class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">Reviews</a>
+
+    <a href="#pre-order" class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-label-bold primary-glow hover:opacity-90 transition-opacity">
+      Pre-Order
+    </a>
+  </nav>
+
+  <!-- Menu button (left on mobile) -->
+  <button id="openMenu" class="md:hidden text-primary" aria-label="Open menu">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
+
+</div>
+</header>
+<!-- Overlay -->
+<div id="menuOverlay"
+     class="fixed inset-0 bg-black/70 hidden z-40"></div>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu"
+     class="fixed top-0 left-0 h-full w-[340px] bg-surface shadow-2xl
+            transform -translate-x-full transition-transform duration-300 z-50">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/20">
+    <div class="flex items-center gap-2 text-primary font-extrabold text-lg">
+      <img src="assets/pionext-favicon-150x150.png"
+           class="w-5 h-5 object-contain" />
+      <span>PioNext Mini</span>
+    </div>
+
+    <button id="closeMenu" class="text-primary" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <!-- Links -->
+<div class="flex flex-col gap-2 px-5 py-6">
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#features">Features</a>
+
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#how-it-works">How it Works</a>
+
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#benefits">Benefits</a>
+
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#showcase">Showcase</a>
+
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#compare">Compare</a>
+
+  <a class="py-3 px-4 rounded-xl text-on-surface-variant hover:bg-primary/10 hover:text-primary active:bg-primary/20 transition"
+     href="#testimonials">Reviews</a>
+
+    <a href="#pre-order"
+       class="mt-6 w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-4 rounded-2xl font-bold text-lg">
+      <span class="material-symbols-outlined">bolt</span>
+      Pre-Order Now
+    </a>
+  </div>
+
+</div>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden min-h-[90vh] flex items-center">
+<div class="absolute inset-0 z-0 opacity-5">
+
+</div>
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop relative z-10 py-stack-lg">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+<div class="reveal order-2 lg:order-1">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-stack-md leading-tight">
+                            Bring Your Child's <span class="text-primary">Ideas</span> to Life
+                        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-xl">
+                            The compact 3D printer designed to inspire creativity, learning, and innovation. Precision engineering meets playful discovery.
+                        </p>
+<div class="flex items-center gap-4 mt-6">
+  <div class="relative">
+    
+    <span class="absolute -top-3 -right-2 bg-error text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-lg transform rotate-3 z-20">
+     HURRY UP!
+    </span>
+
+    <a href="#pre-order" class="group relative flex items-center bg-primary text-on-primary rounded-xl font-headline-sm primary-glow transition-all active:scale-95 overflow-hidden">
+      <span class="px-8 py-4 font-bold">Pre-Order Now</span>
+      
+      <div class="flex items-center j5ustify-center bg-primary-container/30 px-6 py-4 border-l border-white/20 transition-all duration-300 group-hover:bg-yellow-400 group-hover:text-black">
+        <span class="font-extrabold text-lg">$180</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-stack-md">
+<div class="flex flex-col items-center text-center p-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">child_care</span>
+</div>
+<span class="font-label-bold text-[12px]">Safe for Kids</span>
+</div>
+<div class="flex flex-col items-center text-center p-2">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<span class="font-label-bold text-[12px]">Easy to Use</span>
+</div>
+<div class="flex flex-col items-center text-center p-2">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<span class="font-label-bold text-[12px]">STEM Learning</span>
+</div>
+<div class="flex flex-col items-center text-center p-2">
+<div class="w-12 h-12 rounded-full bg-secondary-container/20 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">speed</span>
+</div>
+<span class="font-label-bold text-[12px]">Fast Printing</span>
+</div>
+</div>
+</div>
+<div class="reveal flex justify-center relative order-1 lg:order-2 h-[600px]">
+  <div class="absolute inset-0 bg-primary/5 blur-[100px] rounded-full scale-75"></div>
+
+  <img
+    alt="PioNext Mini"
+    src="assets/hero1.webp"
+    class="relative z-10 h-full w-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-700 ease-out"
+  />
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-section-padding bg-surface-container-lowest" id="features">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Precision Meets Play</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Designed from the ground up to be the most capable compact printer for families and classrooms.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Feature Cards -->
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-primary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-primary text-3xl">desktop_windows</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">Compact &amp; Portable</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fits perfectly on any desk or shelf, weighing less than 5kg for easy room-to-room moving.</p>
+</div>
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-secondary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-secondary text-3xl">shutter_speed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">Fast Printing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Advanced motion control allows for 50% faster printing speeds than standard entry-level machines.</p>
+</div>
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-tertiary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-tertiary text-3xl">mood</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">Beginner-Friendly</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">One-tap printing with auto-leveling bed ensures success right out of the box every time.</p>
+</div>
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-primary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-primary text-3xl">architecture</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">High Precision</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Layer heights as small as 0.1mm for professional-grade detail in every creative project.</p>
+</div>
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-secondary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-secondary text-3xl">wifi</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">Wireless Connectivity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Control everything from the PioNext App via Wi-Fi or Bluetooth from any smart device.</p>
+</div>
+<div class="reveal bg-surface p-stack-lg rounded-[32px] soft-shadow border border-outline-variant/10 hover:shadow-xl transition-all duration-300 transition-transform duration-300">
+<div class="w-14 h-14 bg-tertiary-container/20 rounded-2xl flex items-center justify-center mb-stack-md">
+<span class="material-symbols-outlined text-tertiary text-3xl">verified_user</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2 text-on-background">Safe &amp; Educational</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fully enclosed design with toxic-free materials, perfect for inquisitive young minds.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-section-padding" id="how-it-works">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-20 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-4">Three Steps to Innovation</h2>
+<p class="font-body-lg text-on-surface-variant">The simplest workflow in 3D printing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+<!-- Connector Line (Desktop Only) -->
+<div class="hidden md:block absolute top-24 left-1/4 right-1/4 h-0.5 bg-dashed border-t-2 border-dashed border-outline-variant"></div>
+<div class="reveal text-center group">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-stack-lg font-headline-lg text-[32px] relative z-10 group-hover:scale-110 transition-transform">1</div>
+<h4 class="font-headline-sm text-headline-sm mb-stack-sm">Choose or Create</h4>
+<p class="font-body-md text-on-surface-variant">Browse our library of thousands of toys or draw your own using our intuitive creative app.</p>
+</div>
+<div class="reveal text-center group">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-stack-lg font-headline-lg text-[32px] relative z-10 group-hover:scale-110 transition-transform">2</div>
+<h4 class="font-headline-sm text-headline-sm mb-stack-sm">Send to Mini</h4>
+<p class="font-body-md text-on-surface-variant">Tap 'Print' and your design is instantly sliced and transmitted to the PioNext Mini via Wi-Fi.</p>
+</div>
+<div class="reveal text-center group">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center mx-auto mb-stack-lg font-headline-lg text-[32px] relative z-10 group-hover:scale-110 transition-transform">3</div>
+<h4 class="font-headline-sm text-headline-sm mb-stack-sm">Watch the Magic</h4>
+<p class="font-body-md text-on-surface-variant">The printer builds your object layer by layer. Watch the creation come to life in real-time.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits for Kids -->
+<section id="benefits" class="py-section-padding bg-surface-container-low">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+<div class="order-2 lg:order-1 reveal">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+<div class="bg-surface p-stack-lg rounded-2xl soft-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">palette</span>
+<h5 class="font-label-bold text-label-bold">Creativity Development</h5>
+<p class="text-[14px] text-on-surface-variant">Boundless imagination turned into tangible physical objects.</p>
+</div>
+<div class="bg-surface p-stack-lg rounded-2xl soft-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">extension</span>
+<h5 class="font-label-bold text-label-bold">Problem Solving</h5>
+<p class="text-[14px] text-on-surface-variant">Thinking in 3D helps spatial reasoning and logical planning.</p>
+</div>
+<div class="bg-surface p-stack-lg rounded-2xl soft-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">calculate</span>
+<h5 class="font-label-bold text-label-bold">STEM Education</h5>
+<p class="text-[14px] text-on-surface-variant">Hands-on exposure to geometry, mechanics, and design.</p>
+</div>
+<div class="bg-surface p-stack-lg rounded-2xl soft-shadow flex flex-col gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">pan_tool</span>
+<h5 class="font-label-bold text-label-bold">Confidence Building</h5>
+<p class="text-[14px] text-on-surface-variant">The pride of creating something from scratch is unparalleled.</p>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 reveal">
+<h2 class="font-headline-lg text-headline-lg mb-stack-md">Nurturing the Next Generation of Inventors</h2>
+<p class="font-body-lg text-on-surface-variant mb-stack-lg">PioNext Mini isn't just a machine; it's a launchpad for lifelong skills. We've optimized every touchpoint to be intuitive enough for a 7-year-old while powerful enough for their wildest dreams.</p>
+<div class="bg-tertiary/10 p-6 rounded-2xl border-l-4 border-tertiary">
+<p class="font-label-bold text-tertiary">"The bridge between a digital screen and the real world."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Showcase -->
+<section id="showcase" class="py-section-padding overflow-hidden">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop mb-stack-lg text-center reveal">
+<h2 class="font-headline-lg text-headline-lg">What Will You Print?</h2>
+<p class="font-body-lg text-on-surface-variant">From articulated robots to custom jewelry, the possibilities are infinite.</p>
+</div>
+<div class="overflow-x-auto pb-stack-lg no-scrollbar reveal">
+  <div class="flex gap-stack-lg w-max mx-auto px-margin-mobile snap-x">
+<div class="min-w-[280px] h-[360px] bg-secondary-fixed rounded-[32px] overflow-hidden flex-shrink-0 snap-center relative group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A macro photograph of several brightly colored, 3D printed plastic robot action figures standing in a line. The robots are intricate with many small articulated parts, shown in vivid primary colors like red, blue, and yellow. The lighting is bright and cheerful, emphasizing the high precision and clean finish of the plastic surfaces in a professional studio setting." src="assets/Articulated-Robots.webp"/>
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-full font-label-bold">Articulated Robots</div>
+</div>
+<div class="min-w-[280px] h-[360px] bg-primary-fixed rounded-[32px] overflow-hidden flex-shrink-0 snap-center relative group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A collection of colorful 3D printed educational toys and geometric shapes scattered on a clean white surface. The set includes puzzle pieces, animal figurines, and architectural blocks in a sophisticated pastel palette of mint, coral, and lavender. The scene is illuminated by soft, natural daylight, creating an inviting and playful atmosphere that highlights the educational value of the printer." src="assets/Educational-Models.webp"/>
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-full font-label-bold">Educational Models</div>
+</div>
+<div class="min-w-[280px] h-[360px] bg-tertiary-fixed rounded-[32px] overflow-hidden flex-shrink-0 snap-center relative group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Close-up of highly detailed 3D printed miniature game pieces and fantasy figures arranged on a professional display board. Each figure shows exceptional resolution and texture, representing tiny knights and monsters in various poses. The lighting is dramatic but clean, with subtle blue rim lighting that complements the premium high-tech branding of the PioNext Mini." src="assets/Game-Minis.webp"/>
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-full font-label-bold">Game Minis</div>
+</div>
+<div class="min-w-[280px] h-[360px] bg-secondary-fixed rounded-[32px] overflow-hidden flex-shrink-0 snap-center relative group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A creative display of 3D printed wearable accessories such as rings, bracelets, and hair clips in vibrant translucent and opaque plastics. The items are laid out on a marble surface with artistic props like dried flowers. The aesthetic is clean, modern, and high-end, showcasing the versatility of the PioNext Mini as a tool for fashion and self-expression for children." src="assets/Educational-Models.webp"/>
+<div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-full font-label-bold">Fashion &amp; Decor</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Parents Love It (Comparison) -->
+<section id="compare" class="py-section-padding">
+<div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg reveal">
+<h2 class="font-headline-lg text-headline-lg">Better Than Screen Time</h2>
+<p class="font-body-lg text-on-surface-variant">Compare how PioNext Mini stacks up against traditional play.</p>
+</div>
+<div class="overflow-x-auto reveal">
+<table class="w-full border-collapse bg-surface rounded-[32px] overflow-hidden soft-shadow">
+<thead>
+<tr class="bg-primary text-on-primary">
+<th class="p-8 text-left font-headline-sm">Feature</th>
+<th class="p-8 text-center font-headline-sm">Traditional Toys</th>
+<th class="p-8 text-center font-headline-sm">Tablets &amp; Screens</th>
+<th class="p-8 text-center font-headline-sm bg-primary-container">PioNext Mini</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="p-8 font-label-bold">Creativity</td>
+<td class="p-8 text-center text-on-surface-variant">Limited to pre-set play</td>
+<td class="p-8 text-center text-on-surface-variant">Passive consumption</td>
+<td class="p-8 text-center font-label-bold text-primary bg-primary-container/5">Infinite possibilities</td>
+</tr>
+<tr>
+<td class="p-8 font-label-bold">Learning</td>
+<td class="p-8 text-center text-on-surface-variant">Basic motor skills</td>
+<td class="p-8 text-center text-on-surface-variant">High-speed distraction</td>
+<td class="p-8 text-center font-label-bold text-primary bg-primary-container/5">Advanced STEM logic</td>
+</tr>
+<tr>
+<td class="p-8 font-label-bold">Making</td>
+<td class="p-8 text-center text-on-surface-variant">None</td>
+<td class="p-8 text-center text-on-surface-variant">Purely virtual</td>
+<td class="p-8 text-center font-label-bold text-primary bg-primary-container/5">Physical production</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section id="testimonials" class="py-section-padding bg-surface-container-low">
+  <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+
+    <!-- Section Header -->
+    <div class="text-center mb-stack-lg reveal">
+      <h2 class="font-headline-lg text-headline-lg mb-4">
+        What Parents Are Saying
+      </h2>
+      <p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+        Real experiences from families, educators, and creators using PioNext Mini.
+      </p>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+
+      <!-- Card -->
+      <div class="reveal bg-surface p-8 rounded-[32px] soft-shadow flex flex-col h-full">
+        
+        <!-- Stars -->
+        <div class="flex text-secondary mb-4">
+          ★★★★★
+        </div>
+
+        <!-- Text (fixed height behavior) -->
+        <p class="font-body-md text-on-surface mb-6 flex-1 leading-relaxed">
+          "My 8-year-old has gone from playing video games to designing her own base for her action figures. It's incredible to see her think so spatially!"
+        </p>
+
+        <!-- User -->
+        <div class="flex items-center gap-4 mt-auto">
+          <div class="w-12 h-12 rounded-full bg-primary-fixed overflow-hidden">
+            <img src="assets/Sarah-Jenkins.webp"
+              class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h6 class="font-label-bold">Sarah Jenkins</h6>
+            <p class="text-[12px] text-on-surface-variant">Parent of 2</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="reveal bg-surface p-8 rounded-[32px] soft-shadow flex flex-col h-full">
+
+        <div class="flex text-secondary mb-4">★★★★★</div>
+
+        <p class="font-body-md text-on-surface mb-6 flex-1 leading-relaxed">
+          "Setup took 5 minutes. The printer is extremely quiet so I can keep it running in the same room while working. A must-have for homeschooling families."
+        </p>
+
+        <div class="flex items-center gap-4 mt-auto">
+          <div class="w-12 h-12 rounded-full bg-primary-fixed overflow-hidden">
+            <img src="assets/David-Miller.webp"
+              class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h6 class="font-label-bold">David Miller</h6>
+            <p class="text-[12px] text-on-surface-variant">STEM Educator</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card -->
+      <div class="reveal bg-surface p-8 rounded-[32px] soft-shadow flex flex-col h-full">
+
+        <div class="flex text-secondary mb-4">★★★★★</div>
+
+        <p class="font-body-md text-on-surface mb-6 flex-1 leading-relaxed">
+          "Finally, a tech gift that produces something physical. The print quality is surprisingly good for its size."
+        </p>
+
+        <div class="flex items-center gap-4 mt-auto">
+          <div class="w-12 h-12 rounded-full bg-primary-fixed overflow-hidden">
+            <img src="assets/Elena-Rodriguez.webp"	
+              class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <h6 class="font-label-bold">Elena Rodriguez</h6>
+            <p class="text-[12px] text-on-surface-variant">Designer & Mom</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>	
+<!-- Pre-Order Form -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-primary relative overflow-hidden" id="pre-order">
+<div class="absolute inset-0 opacity-5">
+
+</div>
+<div class="max-w-[1000px] mx-auto relative z-10">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="text-on-primary fade-in-up visible">
+<h2 class="font-display-lg text-4xl md:text-5xl font-bold mb-6">Be Among the First to Experience PioNext Mini</h2>
+<p class="font-body-lg text-xl opacity-90 mb-8">Join the waitlist today and get exclusive early-bird pricing and a free STEM starter kit with your order.</p>
+<div class="flex items-center gap-6">
+<div class="flex -space-x-4">
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-surface-variant flex items-center justify-center font-bold text-on-surface">JD</div>
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-surface-variant flex items-center justify-center font-bold text-on-surface">KL</div>
+<div class="w-12 h-12 rounded-full border-4 border-primary bg-surface-variant flex items-center justify-center font-bold text-on-surface">AB</div>
+</div>
+<p class="font-semibold text-lg">1,240+ Pre-ordered this week</p>
+</div>
+</div>
+<div class="bg-white p-10 rounded-[32px] shadow-2xl fade-in-up delay-200 visible">
+<form class="space-y-4" id="preOrderForm">
+<div>
+<label class="block text-sm font-bold text-on-surface mb-2">Full Name</label>
+<input class="w-full px-4 py-3 rounded-xl border-2 border-surface-container-high focus:border-primary focus:ring-0 transition-colors" placeholder="Enter your name" type="text">
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface mb-2">Email Address</label>
+<input class="w-full px-4 py-3 rounded-xl border-2 border-surface-container-high focus:border-primary focus:ring-0 transition-colors" placeholder="you@example.com" type="email">
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-bold text-on-surface mb-2">Phone</label>
+<input class="w-full px-4 py-3 rounded-xl border-2 border-surface-container-high focus:border-primary focus:ring-0 transition-colors" placeholder="(555) 000-0000" type="tel">
+</div>
+<div>
+<label class="block text-sm font-bold text-on-surface mb-2">Quantity</label>
+<select class="w-full px-4 py-3 rounded-xl border-2 border-surface-container-high focus:border-primary focus:ring-0 transition-colors">
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+</div>
+</div>
+<p id="formMessage" class="text-center text-sm font-bold hidden"></p>
+<button class="w-full bg-secondary-container text-on-primary py-4 rounded-xl font-bold text-lg button-lift mt-4" type="submit">
+                                Pre-Order Now
+                            </button>
+<p class="text-center text-xs text-on-surface-variant mt-4">No payment required today. We'll notify you when it ships.</p>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container py-6">
+  <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+
+    <!-- Links -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-10 text-center md:text-left">
+
+      <div>
+        <h4 class="font-bold mb-4">Explore</h4>
+        <ul class="space-y-3 text-on-surface-variant">
+          <li><a href="#features" class="hover:text-primary">Features</a></li>
+          <li><a href="#how-it-works" class="hover:text-primary">How it Works</a></li>
+          <li><a href="#benefits" class="hover:text-primary">Benefits</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold mb-4">More</h4>
+        <ul class="space-y-3 text-on-surface-variant">
+          <li><a href="#showcase" class="hover:text-primary">Showcase</a></li>
+          <li><a href="#compare" class="hover:text-primary">Compare</a></li>
+          <li><a href="#testimonials" class="hover:text-primary">Reviews</a></li>
+        </ul>
+      </div>
+
+<div>
+<h4 class="font-bold mb-4 text-primary text-lg flex items-center gap-2 justify-center md:justify-start">
+  <img 
+    src="assets/pionext-favicon-150x150.png"
+    alt="PioNext Icon"
+    class="w-5 h-5 object-contain"
+  />
+  <span>PioNext Mini</span>
+</h4>
+
+  <p class="text-on-surface-variant text-sm max-w-xs mx-auto md:mx-0">
+    Empowering future creators with hands-on innovation tools.
+  </p>
+</div>
+
+    </div>
+
+    <!-- Bottom Centered -->
+    <div class="border-t border-outline-variant/30 pt-6 text-center">
+      <p class="text-on-surface-variant text-sm">
+        © 2025 PioNext 3D Technology Co., Ltd. All Rights Reserved.
+      </p>
+    </div>
+
+  </div>
+</footer>
+<script>
+        // Simple Intersection Observer for scroll animations
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+const links = document.querySelectorAll('a[href^="#"]');
+
+links.forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.getElementById("preOrderForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const form = this;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const name = form.querySelector('input[type="text"]').value.trim();
+    const email = form.querySelector('input[type="email"]').value.trim();
+    const phone = form.querySelector('input[type="tel"]').value.trim();
+    const messageEl = document.getElementById("formMessage");
+
+    if (!name || !email || !phone) {
+        messageEl.textContent = "Please fill in all fields.";
+        messageEl.className = "text-center text-sm font-bold text-red-600";
+        messageEl.classList.remove("hidden");
+        return;
+    }
+
+    // Disable button to prevent duplicate submissions
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    // Simulating success
+    setTimeout(() => {
+        messageEl.innerHTML = "Request submitted successfully.<br>We will contact you soon.";
+        messageEl.className = "text-center text-sm font-bold text-green-600";
+        messageEl.classList.remove("hidden");
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Pre-Order Now";
+    }, 1000);
+});
+const menu = document.getElementById("mobileMenu");
+const openBtn = document.getElementById("openMenu");
+const closeBtn = document.getElementById("closeMenu");
+const overlay = document.getElementById("menuOverlay");
+
+function openMenu() {
+  document.querySelectorAll('#mobileMenu a')
+    .forEach(a => a.classList.remove('nav-active'));
+
+  menu.classList.remove("-translate-x-full");
+  menu.classList.add("translate-x-0");
+
+  overlay.classList.remove("hidden");
+}
+
+function closeMenu() {
+  menu.classList.add("-translate-x-full");
+  menu.classList.remove("translate-x-0");
+
+  overlay.classList.add("hidden");
+
+  document.querySelectorAll('#mobileMenu a')
+    .forEach(a => a.classList.remove('nav-active'));
+}
+
+openBtn.addEventListener("click", openMenu);
+closeBtn.addEventListener("click", closeMenu);
+overlay.addEventListener("click", closeMenu);
+document.querySelectorAll('#mobileMenu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.classList.remove('nav-active'));
+    link.classList.add('nav-active');
+	closeMenu();
+  });
+});
+    </script>
+</body></html>
